@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 24c10-10 26-10 36 0M20 31c7-7 17-7 24 0M27 39c3-3 7-3 10 0' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='47' r='3' fill='%2338bdf8'/%3E%3C/svg%3E">
+    <title>Timeless WiFi - Login</title>
+    <!-- Google Fonts (Works if cached or if fonts.googleapis.com is in Walled Garden) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           MODERN GLASSMORPHISM CSS
+           ========================================== */
+        :root {
+            --primary: #38bdf8;       /* Bright Blue */
+            --primary-glow: rgba(56, 189, 248, 0.5);
+            --secondary: #818cf8;     /* Indigo */
+            --bg-dark: #0f172a;       /* Slate 900 */
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-panel: rgba(15, 23, 42, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Orbs */
+        .bg-orbs {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(to bottom right, #0f172a, #1e1b4b);
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: #38bdf8;
+            top: -100px; left: -100px;
+        }
+        .orb-2 {
+            width: 500px; height: 500px;
+            background: #818cf8;
+            bottom: -150px; right: -100px;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: #c084fc;
+            top: 40%; left: 50%;
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+            100% { transform: translate(-30px, 80px) scale(0.9); }
+        }
+
+        /* Layout Utilities */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            z-index: 10;
+        }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .text-center { text-align: center; }
+        .hidden { display: none !important; }
+
+        /* Glass Panel Container */
+        .glass-card {
+            background: var(--glass-panel);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            padding: 30px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        .header p { color: var(--text-muted); font-size: 14px; }
+        
+        .mac-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            background-color: #4ade80;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        /* Body Content */
+        .card-body { padding: 25px 20px; }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        /* Package Grid */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        @media (min-width: 400px) {
+            .package-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .package-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .package-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+        .package-item.active {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+        .package-item svg {
+            width: 24px; height: 24px;
+            margin: 0 auto 8px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        .package-item.active svg { color: var(--primary); }
+        .package-item .title { font-weight: 600; font-size: 14px; color: #fff; }
+        .package-item .price { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 500;}
+        .package-item.active .price { color: var(--primary); }
+        
+        .badge-popular {
+            position: absolute;
+            top: -8px; left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Inputs */
+        .input-group { margin-bottom: 25px; }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .input-wrapper { position: relative; }
+        .input-wrapper svg {
+            position: absolute;
+            left: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            width: 20px; height: 20px;
+        }
+        .glass-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 16px 16px 16px 45px;
+            font-size: 16px;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .glass-input::placeholder { color: rgba(255,255,255,0.3); }
+        .glass-input:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px var(--primary-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(129, 140, 248, 0.6);
+        }
+        .btn-primary:active { transform: translateY(1px); scale: 0.98; }
+        .btn-primary svg { width: 20px; height: 20px; }
+
+        /* Processing Overlay */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 50;
+            display: flex;
+            flex-col;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            border-radius: 24px;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .overlay.active { opacity: 1; pointer-events: all; }
+        
+        .spinner {
+            width: 50px; height: 50px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        .overlay h3 { font-size: 22px; margin-bottom: 8px; color: #fff; }
+        .overlay p { font-size: 14px; color: var(--text-muted); margin-bottom: 30px; }
+
+        .tracker {
+            width: 100%; text-align: left;
+            background: rgba(0,0,0,0.2);
+            padding: 15px; border-radius: 14px;
+            border: 1px solid var(--glass-border);
+        }
+        .step {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 13px; color: var(--text-muted); margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        .step:last-child { margin-bottom: 0; }
+        .step.active { color: var(--primary); font-weight: 500; }
+        .step.done { color: #4ade80; }
+        .step svg { width: 18px; height: 18px; }
+        
+        .btn-cancel {
+            margin-top: 25px;
+            background: none; border: none;
+            color: var(--text-muted); text-decoration: underline;
+            font-size: 13px; cursor: pointer; transition: color 0.2s;
+        }
+        .btn-cancel:hover { color: #fff; }
+
+        /* Animations */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+        @keyframes slideUp { from { transform: translate(-50%, 20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+        /* Toasts */
+        .toast-container {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            z-index: 100; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 400px;
+        }
+        .toast {
+            padding: 14px 20px; border-radius: 12px; font-size: 14px; font-weight: 500;
+            display: flex; align-items: center; gap: 12px;
+            backdrop-filter: blur(10px); color: #fff;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .toast.error { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); }
+        .toast.success { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.4); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Animated Glassmorphism Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card">
+            
+            <!-- Header Section -->
+            <div class="header text-center">
+                <h1>Timeless WiFi</h1>
+                <p>Blazing fast internet, anytime.</p>
+                
+                <div class="mac-badge">
+                    <div class="status-dot"></div>
+                    <span id="mac-display">Identifying device...</span>
+                </div>
+            </div>
+
+            <!-- Body Section -->
+            <div class="card-body">
+                <h2 class="section-title">Select a Package</h2>
+                
+                <!-- Package Grid -->
+                <div class="package-grid" id="package-grid">
+                    <!-- 1 Hour -->
+                    <div class="package-item" data-id="pkg_1h" data-price="20">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div class="title">1 Hour</div>
+                        <div class="price">Ksh 20</div>
+                    </div>
+
+                    <!-- 3 Hours -->
+                    <div class="package-item" data-id="pkg_3h" data-price="50">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div class="title">3 Hours</div>
+                        <div class="price">Ksh 50</div>
+                    </div>
+
+                    <!-- 24 Hours (Default Active) -->
+                    <div class="package-item active" data-id="pkg_24h" data-price="100">
+                        <div class="badge-popular">Popular</div>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        <div class="title">24 Hours</div>
+                        <div class="price">Ksh 100</div>
+                    </div>
+
+                    <!-- 1 Week -->
+                    <div class="package-item" data-id="pkg_1w" data-price="500">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <div class="title">1 Week</div>
+                        <div class="price">Ksh 500</div>
+                    </div>
+
+                    <!-- 1 Month -->
+                    <div class="package-item" data-id="pkg_1m" data-price="1500">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        <div class="title">1 Month</div>
+                        <div class="price">Ksh 1500</div>
+                    </div>
+
+                    <!-- Night Owl -->
+                    <div class="package-item" data-id="pkg_night" data-price="30">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <div class="title">Night Owl</div>
+                        <div class="price">Ksh 30</div>
+                    </div>
+                </div>
+
+                <!-- Input -->
+                <div class="input-group">
+                    <label for="phone">M-Pesa Phone Number</label>
+                    <div class="input-wrapper">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <input type="tel" id="phone" class="glass-input" placeholder="07XX XXX XXX" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button id="pay-btn" class="btn-primary">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Pay Ksh <span id="btn-price">100</span> & Connect
+                </button>
+            </div>
+
+            <!-- Full-Card Processing Overlay -->
+            <div id="processing-overlay" class="overlay flex-col">
+                
+                <div class="spinner" id="overlay-spinner"></div>
+                
+                <!-- Success Checkmark (Hidden initially) -->
+                <svg id="success-icon" class="hidden" style="width: 60px; height: 60px; color: #4ade80; margin-bottom: 15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+
+                <h3 id="overlay-title">Initiating Payment</h3>
+                <p id="overlay-desc">Securely connecting to M-Pesa...</p>
+                
+                <!-- Progress Tracker -->
+                <div class="tracker">
+                    <div class="step active" id="step-1">
+                        <svg class="animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" stroke-dasharray="32" stroke-opacity="0.3"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        <span>Requesting M-Pesa Prompt</span>
+                    </div>
+                    <div class="step" id="step-2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+                        <span>Waiting for your PIN</span>
+                    </div>
+                    <div class="step" id="step-3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+                        <span>Authorizing Internet Access</span>
+                    </div>
+                </div>
+
+                <button id="cancel-btn" class="btn-cancel hidden">Cancel or Go Back</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Hidden form for automatic MikroTik Auth after payment -->
+    <form id="mikrotik-login-form" action="$(link-login-only)" method="post" class="hidden">
+        <input type="hidden" name="username" id="mt-username" value="">
+        <input type="hidden" name="password" id="mt-password" value="">
+        <input type="hidden" name="dst" value="$(link-orig)">
+        <input type="hidden" name="popup" value="false">
+    </form>
+
+    <!-- Toast Notification Area -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION
+        // ==========================================
+    // Use the stable HTTPS deployment; temporary trycloudflare URLs expire and cause ERR_NAME_NOT_RESOLVED.
+    const BACKEND_URL = 'https://timeless-wifi-backend-c4wc.onrender.com/api/v1';
+
+        
+        let selectedPackage = 'pkg_24h';
+        let selectedPrice = 100;
+        let pollInterval = null;
+
+        // ==========================================
+        // MIKROTIK MAC ADDRESS EXTRACTION
+        // ==========================================
+        const urlParams = new URLSearchParams(window.location.search);
+        let rawMac = urlParams.get('mac') || '$(mac)';
+        const macAddress = (rawMac.includes('$') || rawMac === '') ? 'TEST-MAC-01' : rawMac;
+        document.getElementById('mac-display').textContent = `Device: ${macAddress}`;
+
+        // ==========================================
+        // DOM ELEMENTS
+        // ==========================================
+        const packages = document.querySelectorAll('.package-item');
+        const payBtn = document.getElementById('pay-btn');
+        const btnPrice = document.getElementById('btn-price');
+        const phoneInput = document.getElementById('phone');
+        
+        const overlay = document.getElementById('processing-overlay');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlayDesc = document.getElementById('overlay-desc');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const spinner = document.getElementById('overlay-spinner');
+        const successIcon = document.getElementById('success-icon');
+
+        // ==========================================
+        // UI INTERACTIONS
+        // ==========================================
+        
+        function showToast(message, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'error' 
+                ? `<svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+                : `<svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            
+            toast.innerHTML = `${icon} <span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Package Selection Logic
+        packages.forEach(pkg => {
+            pkg.addEventListener('click', () => {
+                // Remove active from all
+                packages.forEach(p => p.classList.remove('active'));
+                // Add active to clicked
+                pkg.classList.add('active');
+                
+                selectedPackage = pkg.getAttribute('data-id');
+                selectedPrice = pkg.getAttribute('data-price');
+                btnPrice.textContent = selectedPrice;
+            });
+        });
+
+        // Phone Input formatter
+        phoneInput.addEventListener('input', function() {
+            let val = this.value.replace(/\D/g, ''); 
+            if (val.length > 12) val = val.substring(0, 12);
+            this.value = val;
+        });
+
+        // Overlay Step Manager
+        function setStepStatus(stepNum, status) {
+            const step = document.getElementById(`step-${stepNum}`);
+            if (status === 'active') {
+                step.className = 'step active';
+                step.querySelector('svg').outerHTML = `<svg class="animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" stroke-dasharray="32" stroke-opacity="0.3"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+            } else if (status === 'done') {
+                step.className = 'step done';
+                step.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+            } else {
+                step.className = 'step';
+                step.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>`;
+            }
+        }
+
+        function resetOverlay() {
+            overlay.classList.remove('active');
+            spinner.classList.remove('hidden');
+            successIcon.classList.add('hidden');
+            cancelBtn.classList.add('hidden');
+            
+            setStepStatus(1, 'active');
+            setStepStatus(2, 'pending');
+            setStepStatus(3, 'pending');
+        }
+
+        cancelBtn.addEventListener('click', () => {
+            if (pollInterval) clearInterval(pollInterval);
+            resetOverlay();
+        });
+
+        // ==========================================
+        // PAYMENT API FLOW
+        // ==========================================
+        payBtn.addEventListener('click', async () => {
+            const phone = phoneInput.value.trim();
+            
+            if (!navigator.onLine) {
+                showToast('Connect to the Wi-Fi network before starting payment.');
+                return;
+            }
+
+            if (!phone || phone.length < 9) {
+                showToast("Please enter a valid Safaricom phone number.");
+                return;
+            }
+
+            resetOverlay();
+            overlay.classList.add('active');
+            overlayTitle.textContent = "Initiating Payment";
+            overlayDesc.textContent = "Securely connecting to M-Pesa...";
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/pay`, {
+                    signal: AbortSignal.timeout(15000),
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        phone: phone,
+                        amount: selectedPrice,
+                        packageId: selectedPackage,
+                        mac: macAddress
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.message || 'Payment initiation failed.');
+
+                setStepStatus(1, 'done');
+                setStepStatus(2, 'active');
+                overlayTitle.textContent = "Enter M-Pesa PIN";
+                overlayDesc.textContent = "A prompt has been sent to your phone. Enter your PIN.";
+                cancelBtn.classList.remove('hidden'); 
+
+                pollPaymentStatus(data.transactionId);
+
+            } catch (error) {
+                resetOverlay();
+                showToast(error.message, 'error');
+            }
+        });
+
+        function pollPaymentStatus(transactionId) {
+            let attempts = 0;
+            const maxAttempts = 40; 
+
+            pollInterval = setInterval(async () => {
+                attempts++;
+                
+                if (attempts > maxAttempts) {
+                    clearInterval(pollInterval);
+                    overlayTitle.textContent = "Request Timed Out";
+                    overlayDesc.textContent = "We didn't receive confirmation. Contact support if you paid.";
+                    spinner.classList.add('hidden');
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`${BACKEND_URL}/status/${transactionId}`, {
+                        signal: AbortSignal.timeout(10000)
+                    });
+                    const statusData = await res.json();
+
+                    if (statusData.status === 'SUCCESS') {
+                        clearInterval(pollInterval);
+                        
+                        setStepStatus(2, 'done');
+                        setStepStatus(3, 'active');
+                        overlayTitle.textContent = "Payment Verified!";
+                        overlayDesc.textContent = "Configuring your internet access...";
+                        cancelBtn.classList.add('hidden');
+
+                        setTimeout(() => handleSuccessfulPayment(statusData), 1000); 
+
+                    } else if (statusData.status === 'FAILED') {
+                        clearInterval(pollInterval);
+                        resetOverlay();
+                        showToast(statusData.reason || "Payment was cancelled or failed.", "error");
+                    }
+                } catch (err) {
+                    console.error("Polling error", err);
+                }
+            }, 2000);
+        }
+
+        function handleSuccessfulPayment(data) {
+            setStepStatus(3, 'done');
+            spinner.classList.add('hidden');
+            successIcon.classList.remove('hidden');
+            
+            overlayTitle.textContent = "You're Connected!";
+            overlayTitle.style.color = "#4ade80"; // Turn green
+            overlayDesc.textContent = "Redirecting you to the internet...";
+
+            const mtForm = document.getElementById('mikrotik-login-form');
+            if (!data.username || !data.password) {
+                resetOverlay();
+                showToast('Payment was confirmed, but no HotSpot credentials were returned.', 'error');
+                return;
+            }
+
+            document.getElementById('mt-username').value = data.username;
+            document.getElementById('mt-password').value = data.password;
+
+            setTimeout(() => mtForm.submit(), 1500);
+        }
+    </script>
+</body>
+</html>

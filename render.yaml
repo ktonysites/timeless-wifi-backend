@@ -1,0 +1,57 @@
+version: "1"
+
+services:
+  - type: web
+    name: timeless-wifi-backend
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    
+    autoDeployTrigger: commit
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 30
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.x
+
+      - key: MPESA_ENABLED
+        value: "false"
+      - key: MPESA_ENV
+        value: production
+      - key: MPESA_TRANSACTION_TYPE
+        value: CustomerPayBillOnline
+        
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_SHORTCODE
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_URL
+        sync: false
+        
+      - key: MIKROTIK_ENABLED
+        value: "false"
+      - key: MIKROTIK_PORT
+        value: "8728"
+        
+      - key: MIKROTIK_HOST
+        sync: false
+      - key: MIKROTIK_USER
+        sync: false
+      - key: MIKROTIK_PASSWORD
+        sync: false
+
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PORTAL_ORIGIN
+        sync: false
